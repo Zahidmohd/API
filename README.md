@@ -116,31 +116,16 @@ Full API documentation: [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)
 
 4. **Configure environment variables:**
 
-   Create `.env` files for each service:
-   
+   Copy the provided `.env.example` to each service directory:
+
    ```bash
-   # services/api/.env
-   DB_HOST=localhost
-   DB_USER=postgres
-   DB_PASSWORD=postgres
-   DB_NAME=health_monitor
-   PORT=3000
-   
-   # services/scheduler/.env
-   DB_HOST=localhost
-   DB_USER=postgres
-   DB_PASSWORD=postgres
-   DB_NAME=health_monitor
-   SQS_URL=<sqs-url>
-   
-   # services/worker/.env
-   DB_HOST=localhost
-   DB_USER=postgres
-   DB_PASSWORD=postgres
-   DB_NAME=health_monitor
-   SQS_URL=<sqs-url>
-   WEBHOOK_URL=https://webhook.site/your-unique-url
+   # Create .env for each service
+   cp .env.example services/api/.env
+   cp .env.example services/scheduler/.env
+   cp .env.example services/worker/.env
    ```
+
+   The example file contains default values for local development (PostgreSQL, LocalStack, etc.).
 
 5. **Run services** (in separate terminals):
    ```bash

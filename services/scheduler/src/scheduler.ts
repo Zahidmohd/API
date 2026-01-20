@@ -1,5 +1,5 @@
 import { pool } from "./db";
-// import { sendToQueue } from "./sqs"; // placeholder
+import { sendToQueue } from "./sqs";
 
 const BATCH_SIZE = 100;
 
@@ -11,7 +11,7 @@ async function schedule() {
 
     const result = await client.query(
       `
-      SELECT es.endpoint_id, e.url, e.interval_seconds
+      SELECT es.endpoint_id, e.url, e.interval_seconds, e.expected_status_codes, e.timeout_ms
       FROM endpoint_state es
       JOIN endpoints e ON e.id = es.endpoint_id
       WHERE es.next_check_at <= NOW()
@@ -23,8 +23,7 @@ async function schedule() {
     );
 
     for (const row of result.rows) {
-      // enqueue job to SQS
-      // await sendToQueue(row);
+      await sendToQueue(row);
 
       await client.query(
         `

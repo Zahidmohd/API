@@ -17,16 +17,15 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
-  # Optional: LocalStack for local SQS testing
-  # localstack:
-  #   image: localstack/localstack
-  #   container_name: health-monitor-localstack
-  #   environment:
-  #     SERVICES: sqs
-  #     DEBUG: 1
-  #   ports:
-  #     - "4566:4566"
-  #     - "9324:9324"
+  localstack:
+    image: localstack/localstack
+    container_name: health-monitor-localstack
+    environment:
+      - SERVICES=sqs
+      - DEBUG=1
+    ports:
+      - "4566:4566"
+      - "4510:4510"
 
 volumes:
   postgres_data:
