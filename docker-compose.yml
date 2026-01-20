@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: health-monitor-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: health_monitor
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  # Optional: LocalStack for local SQS testing
+  # localstack:
+  #   image: localstack/localstack
+  #   container_name: health-monitor-localstack
+  #   environment:
+  #     SERVICES: sqs
+  #     DEBUG: 1
+  #   ports:
+  #     - "4566:4566"
+  #     - "9324:9324"
+
+volumes:
+  postgres_data:
