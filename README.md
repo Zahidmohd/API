@@ -133,10 +133,10 @@ Full API documentation: [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md)
    cd services/api && npm run dev
    
    # Terminal 2
-   cd services/scheduler && npm start
+   cd services/scheduler && npm run dev
    
    # Terminal 3
-   cd services/worker && npm start
+   cd services/worker && npm run dev
    ```
 
 6. **Test the system:**
